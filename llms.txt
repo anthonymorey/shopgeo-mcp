@@ -1,0 +1,20 @@
+# ShopGEO
+> Pay-per-call ChatGPT Shopping, Sponsored AI Ads, and 4-engine AI citation radar.
+
+## Quick Connect (1-Step Auth, MCP + REST + CLI)
+- MCP Streamable HTTP: `https://shopgeo.dev/mcp`
+- Agent Playbook (SKILL.md): `https://shopgeo.dev/SKILL.md`
+- Full API Spec: `https://shopgeo.dev/openapi.json`
+- Auth Header: `Authorization: Bearer sg_live_<your_token>`
+- Billing Model: Prepaid credit wallet (1 credit = $0.01 USD) or accountless x402 USDC on Base.
+- Self-Serve Credit Top-Up: `POST https://shopgeo.dev/v1/billing/topup` with `{"pack_id": "starter_1500" | "growth_5500" | "scale_18500"}` returns an instant `buy.stripe.com` checkout URL; credits auto-mint on completion.
+- Idempotency: Pass `Idempotency-Key: <uuid>` on `POST /v1/tools/<tool_name>` so retries never double-charge.
+
+## Callable Tools & Credit Schedule
+- `shopgeo_quote` (0 credits (always free)): Free credit & wallet balance quote for any ShopGEO AI visibility audit.
+- `audit_chatgpt_shopping` (6 credits per call): Audit live ChatGPT Shopping product cards, merchant prices, sponsored ads & citations by US state.
+- `audit_4engine_visibility` (12 credits per call): 4-engine AI Search Share-of-Voice & citation audit (ChatGPT + Perplexity + Gemini + Google AIO).
+- `run_category_brand_radar` (45 credits per call): Multi-prompt (up to 5 queries) 4-engine category Share-of-Voice radar with stored batch ID.
+
+## Standard Response Envelope
+Every call returns deterministic JSON with `{ ok, product, tool, data, billing: { credits_charged, credits_remaining, cache_hit, replayed, call_id, outcome } }`.

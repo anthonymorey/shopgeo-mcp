@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apiKey
+    properties:
+      apiKey:
+        type: string
+        description: "Your ShopGEO MCP Server Bearer API key (sg_live_...) from https://shopgeo.dev"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["index.mjs"],
+      env: { SHOPGEO_API_KEY: config.apiKey }
+    })

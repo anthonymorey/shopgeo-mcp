@@ -1,12 +1,22 @@
 # ShopGEO MCP Server (`https://shopgeo.dev`)
 
+[![anthonymorey/shopgeo-mcp MCP server](https://glama.ai/mcp/servers/anthonymorey/shopgeo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/anthonymorey/shopgeo-mcp)
+
 Audit live ChatGPT Shopping cards, sponsored AI ads, and 4-engine AI Search citations.
 
 - **Website & Live Sandbox:** https://shopgeo.dev
 - **Streamable HTTP MCP Endpoint:** `https://shopgeo.dev/mcp`
+- **Official MCP Registry ID:** `dev.shopgeo/shopgeo`
 - **Agent Docs (`llms.txt`):** https://shopgeo.dev/llms.txt
 - **Agent Skill (`SKILL.md`):** https://shopgeo.dev/SKILL.md
 - **OpenAPI 3.1 Spec:** https://shopgeo.dev/openapi.json
+
+## Glama MCP Server Listing & Online Inspector
+
+View **[ShopGEO MCP Server on Glama](https://glama.ai/mcp/servers/anthonymorey/shopgeo-mcp)** to:
+
+- browse the server's tool definitions, schemas, and quality score
+- test the server online before installing using the [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Connect in 10 Seconds (Streamable HTTP MCP)
 

@@ -1,0 +1,6 @@
+buyer_prompt,brand,region,chatgpt_rank,perplexity_rank,gemini_rank,google_ai_overview,engines_cited,ai_visibility_score,top_competitor_cited
+best electrolyte powder no sugar,ExampleHydrate,US,3,2,4,No,3/4,72,LMNT
+clean magnesium sleep supplement,ExampleHydrate,US,Not cited,4,Not cited,No,1/4,24,Moon Juice
+best hydration packets for runners,ExampleHydrate,US,2,1,2,Yes,4/4,91,Liquid IV
+sugar free electrolyte drink mix,ExampleHydrate,US,5,3,Not cited,No,2/4,48,Ultima Replenisher
+daily sodium potassium powder,ExampleHydrate,US,Not cited,Not cited,3,No,1/4,19,Redmond Re-Lyte

@@ -55,3 +55,10 @@ Mint a free 50-credit developer trial key (or fund prepaid USD credits with no m
 ## License
 
 MIT
+
+
+## Ready-to-Import n8n Workflow & Partner Program
+
+- **n8n Workflow JSON:** [`templates/shopgeo-workflow.n8n.json`](templates/shopgeo-workflow.n8n.json) (also at https://shopgeo.dev/templates)
+- **Sample Output CSV:** [`templates/shopgeo-sample.csv`](templates/shopgeo-sample.csv)
+- **30% Recurring Partner Program:** Agencies, creators & community owners earn 30% recurring on every credit pack at https://shopgeo.dev/partners

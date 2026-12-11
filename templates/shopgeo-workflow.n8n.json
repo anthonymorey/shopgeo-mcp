@@ -1,0 +1,106 @@
+{
+  "name": "ShopGEO \u2014 Weekly ChatGPT Shopping & 4-Engine AI Visibility Radar",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "weekly-trigger",
+      "name": "Weekly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://shopgeo.dev/v1/tools/audit_chatgpt_shopping",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_SHOPGEO_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"query\":\"best electrolyte powder no sugar\",\"brand\":\"LMNT\",\"region\":\"US\"}"
+      },
+      "id": "chatgpt-shopping",
+      "name": "1. Audit ChatGPT Shopping Cards (12 cr)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://shopgeo.dev/v1/tools/audit_4engine_visibility",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_SHOPGEO_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"query\":\"best electrolyte powder no sugar\",\"brand\":\"LMNT\",\"region\":\"US\"}"
+      },
+      "id": "four-engine",
+      "name": "2. 4-Engine AI Citation Diff (15 cr)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule": {
+      "main": [
+        [
+          {
+            "node": "1. Audit ChatGPT Shopping Cards (12 cr)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "2. 4-Engine AI Citation Diff (15 cr)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
